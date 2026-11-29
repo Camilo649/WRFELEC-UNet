@@ -153,32 +153,34 @@ contorno = Path(np.column_stack([xs, ys]))
 nube = PathPatch(contorno, fc=NUBE, ec=BORDE, lw=1.1, zorder=2)
 ax.add_patch(nube)
 
-Y_AB = 6.55
-for y_a, y_b, color in [(Y_AB, 9.6, POS), (Y_INV, Y_AB, NEG)]:
-    banda = ax.fill_between([6.0, 11.9], y_a, y_b, color=color,
-                            alpha=0.16, lw=0, zorder=3)
-    banda.set_clip_path(nube)
-reg_c = Ellipse((8.45, 3.95), 1.9, 1.05, fc=POS, alpha=0.16, lw=0,
-                zorder=3)
-ax.add_patch(reg_c)
-reg_c.set_clip_path(nube)
+# Regiones de carga: zonas acotadas, no capas que llenan toda la nube
+ZONAS = {"A": ((8.4, 7.9), 3.3, 1.9, POS),
+         "B": ((8.3, 5.75), 2.6, 1.3, NEG),
+         "C": ((8.45, 3.95), 1.9, 1.05, POS)}
+for (cx, cy), w, h, color in ZONAS.values():
+    z = Ellipse((cx, cy), w, h, fc=color, alpha=0.16, lw=0, zorder=3)
+    ax.add_patch(z)
+    z.set_clip_path(nube)
 
 
-def signos_en(y_min, y_max, s, dx=0.8, dy=0.6, margen=0.3):
-    """Reparte signos en una grilla desfasada dentro de la nube."""
-    for k, y in enumerate(np.arange(y_min + dy / 2, y_max, dy)):
-        for x in np.arange(6.7 + (k % 2) * dx / 2, 11.6, dx):
-            dentro = all(contorno.contains_point((x + ex, y + ey))
-                         for ex, ey in [(margen, 0), (-margen, 0),
-                                        (0, margen), (0, -margen)])
-            if dentro:
+def signos_en(zona, s, dx=0.8, dy=0.55, margen=0.3):
+    """Reparte signos en una grilla desfasada dentro de la zona."""
+    (cx, cy), w, h, _ = zona
+    for k, y in enumerate(np.arange(cy - h / 2 + 0.3, cy + h / 2, dy)):
+        for x in np.arange(cx - w / 2 + (k % 2) * dx / 2 + 0.3,
+                           cx + w / 2, dx):
+            en_zona = ((x - cx) / (w / 2 - 0.15)) ** 2 + \
+                      ((y - cy) / (h / 2 - 0.12)) ** 2 <= 1
+            en_nube = all(contorno.contains_point((x + ex, y + ey))
+                          for ex, ey in [(margen, 0), (-margen, 0),
+                                         (0, margen), (0, -margen)])
+            if en_zona and en_nube:
                 signo(x, y, s, size=11)
 
 
-signos_en(Y_AB + 0.1, 9.2, "+")
-signos_en(Y_INV + 0.1, Y_AB - 0.05, "-")
-for x, y in [(8.15, 3.95), (8.75, 4.0)]:
-    signo(x, y, "+", size=11)
+signos_en(ZONAS["A"], "+")
+signos_en(ZONAS["B"], "-")
+signos_en(ZONAS["C"], "+")
 letra(11.05, 8.45, "A")
 letra(10.6, 5.75, "B")
 letra(10.7, 3.95, "C")
