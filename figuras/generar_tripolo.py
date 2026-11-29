@@ -187,9 +187,13 @@ letra(10.7, 3.95, "C")
 # Temperatura de inversión, a lo ancho de toda la figura
 ax.plot([0.1, 11.8], [Y_INV, Y_INV], ls=(0, (4, 3)), color=MUTED,
         lw=0.9, zorder=4)
-ax.text(4.9, Y_INV + 0.12, "Temperatura de inversión",
+ax.text(2.25, Y_INV + 0.12, "Temperatura de inversión",
         fontsize=FS, color=INK, ha="center", va="bottom", zorder=9,
         bbox=dict(fc="white", ec="none", pad=0.6))
+# valor de la isoterma, en el medio de la línea punteada
+ax.text(5.95, Y_INV, "\u221215\u00a0\u00b0C", fontsize=FS + 0.8, color=INK,
+        fontweight="bold", ha="center", va="center", zorder=9,
+        bbox=dict(fc="white", ec="none", pad=1.2))
 
 os.makedirs(IMG, exist_ok=True)
 fig.savefig(os.path.join(IMG, "tripolo.pdf"), bbox_inches="tight")
