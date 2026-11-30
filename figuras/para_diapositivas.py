@@ -49,6 +49,8 @@ ESCALAS = {
     "facl_espectros": ("generar_figuras_facl.py", 0.66),
     "facl_cronograma": ("generar_figuras_facl.py", 0.82, False),
     "redes_unet": ("generar_unet_final.py", 0.72),
+    "redes_neurona": ("generar_figuras_redes.py", 0.72),
+    "redes_convolucion": ("generar_figuras_redes.py", 0.72),
 }
 
 

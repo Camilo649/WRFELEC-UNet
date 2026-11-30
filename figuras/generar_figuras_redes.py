@@ -11,6 +11,8 @@ Genera, en img/:
     redes_descenso_gradiente.pdf   (descenso por el gradiente)
     redes_cnn_operaciones.pdf      (convolución, relleno, paso y
                                     max pooling con ejemplos numéricos)
+    redes_convolucion.pdf          (solo la convolución, para las
+                                    diapositivas)
     redes_campo_receptivo.pdf      (crecimiento del campo receptivo al
                                     apilar convoluciones de 3x3)
     redes_activaciones.pdf         (sigmoide y ReLU, con derivadas)
@@ -553,6 +555,16 @@ def fig_operaciones_cnn():
     guardar(fig, "redes_cnn_operaciones.pdf")
 
 
+def fig_convolucion():
+    """Solo el panel de la convolución (para las diapositivas)."""
+    X = np.array([[2, 2, 2, 0, 0]] * 5, float)
+    K = np.array([[1, 0, -1]] * 3, float)
+    fig, ax = plt.subplots(figsize=(3.4, 1.95))
+    _panel(ax, "", ymin=-0.2, ymax=7.5)
+    _panel_convolucion(ax, X, K)
+    guardar(fig, "redes_convolucion.pdf")
+
+
 def fig_campo_receptivo_capas():
     """Campo receptivo de un píxel tras apilar tres convoluciones de
     3x3 (con relleno): 1x1 en la capa 3, 3x3 en la 2, 5x5 en la 1 y
@@ -833,6 +845,7 @@ if __name__ == "__main__":
     fig_activaciones()
     fig_descenso()
     fig_operaciones_cnn()
+    fig_convolucion()
     fig_campo_receptivo_capas()
     fig_sobreajuste()
     fig_optimizadores()
