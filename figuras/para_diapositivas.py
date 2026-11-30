@@ -51,6 +51,8 @@ ESCALAS = {
     "redes_unet": ("generar_unet_final.py", 0.72),
     "redes_neurona": ("generar_figuras_redes.py", 0.72),
     "redes_convolucion": ("generar_figuras_redes.py", 0.72),
+    "redes_mlp": ("generar_figuras_redes.py", 0.72),
+    "redes_campo_receptivo": ("generar_figuras_redes.py", 0.6),
 }
 
 
