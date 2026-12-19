@@ -30,9 +30,19 @@ extendido, *Clip* = `LIGHTDENS` restringido a 150.
 | Ext Clip U-Net FACL | `results/ext_clip_u-net_facl` | 9.555.457 | 140 (8) |
 | Ext Clip U-Net Comb V2.1 | `results/ext_clip_u-net_comb_v2.1` | 2.307.329 | 28 (13) |
 | Temp Ext Clip U-Net FACL | `results/temp_ext_clip_u-net_facl` | 5.410.241 | 60 (47) |
+| **Temp Ext Clip U-Net Comb V2.1** (mejor modelo) | `results/temp_ext_clip_u-net_comb_v2.1` | 7.786.369 | 41 (26) |
 
-La Ext Clip U-Net Comb V2.1, la Ext Clip U-Net FACL y la Temp Ext Clip U-Net FACL
-son los que se analizan en el capítulo de resultados. La Comb V2.1 se evalúa con
+La Ext Clip U-Net FACL, la Ext Clip U-Net Comb V2.1, la Temp Ext Clip U-Net FACL
+y la Temp Ext Clip U-Net Comb V2.1 son los que se analizan en el capítulo de
+resultados. La Temp Ext Clip U-Net Comb V2.1 es el mejor modelo de la tesis
+(CSI 0,67, sesgo prácticamente nulo y 101 % de la actividad total simulada): recibe
+las tres variables en el paso de tiempo actual y sus diferencias con los dos pasos
+previos (k = 2, 9 canales) y se entrena con la Comb V2.1. Salió de la optimización
+`comb_kvar` (historia variable, k de 1 a 8) de las cuatro búsquedas con ventanas
+temporales de hasta 16 minutos (`t7t8` y `kvar`, cada una con la FACL oficial y con
+la Comb V2.1); `results/temp_ext_clip_u-net_comb_v2.1/optuna/` guarda los resúmenes
+de las cuatro búsquedas y `comparativo/`, las tablas con las que se armó el capítulo
+de resultados. La Comb V2.1 se evalúa con
 los pesos de su mejor época (la 13, ensayo 92 de su Fase 2); `metricas/` incluye
 además las métricas por muestra, la matriz de FSS y el SSIM por ventana en CSV.
 Para la Ext Clip U-Net FACL, `ultima_epoca` es la época evaluada en la tesis
@@ -81,6 +91,7 @@ Las cuatro tormentas animadas son las de los días 14/12/2018, 29/01/2019,
 Los notebooks se ejecutaron en el JupyterHub del CCAD. Los dos últimos
 modelos (Ext Clip U-Net FACL y Temp Ext Clip U-Net FACL) se entrenaron y
 optimizaron en el clúster Clementina con los scripts de `clementina/`
+(también la Ext Clip U-Net Comb V2.1 y la Temp Ext Clip U-Net Comb V2.1)
 (trabajos de Slurm); los notebooks `Ext_Clip` y `Temp_Ext_Clip` documentan su diseño y
 análisis.
 
@@ -93,7 +104,13 @@ Clementina (GPU Intel Data Center Max, entorno `torch_xpu`, trabajos de Slurm):
 `perdida_comb.py`), `objetivo_*.py`, `worker_*.py`, `train_*.py` y los
 `sbatch_*.sh`. La optimización de la Ext Clip U-Net Comb V2.1 usa
 `objetivo_comb.py`, `worker_comb.py` y `lanzar_comb.sh`, y
-`exportar_checkpoint_comb.py` convierte su mejor ensayo al formato del notebook. Los sufijos `_oficial` y `_temporal` indican la FACL de Yan et al.
+`exportar_checkpoint_comb.py` convierte su mejor ensayo al formato del notebook.
+Las cuatro optimizaciones con ventanas temporales de hasta 16 minutos (entre ellas
+la de la Temp Ext Clip U-Net Comb V2.1) usan los scripts con sufijo `_t16`
+(`exp_t16.py` define los experimentos, `datos_t16.py` arma la entrada temporal,
+`objetivo_comb_t16.py` y `objetivo_*_ofi_t16.py` son los objetivos de Optuna y
+`exportar_t16.py` exporta los mejores ensayos); `notebooks/evaluar_t16.py` evalúa
+en el JupyterHub del CCAD los mejores ensayos con los mismos análisis de la tesis. Los sufijos `_oficial` y `_temporal` indican la FACL de Yan et al.
 con el MAE normalizado como criterio de validación y el conjunto temporal,
 respectivamente.
 
@@ -117,22 +134,29 @@ guarda `modelo` (pesos) y las métricas de validación de esa época; se carga c
 `torch.load(..., weights_only=True)`. La arquitectura se reconstruye con
 `clementina/modelo.py` y los hiperparámetros del ensayo 100.
 
+`pesos/temp_ext_clip_u-net_comb_v2.1_best_epoca26.pt`: Temp Ext Clip U-Net Comb
+V2.1 (ensayo 81 de la etapa B de `comb_kvar`, arquitectura del ensayo 88 de la
+etapa A, 7.786.369 parámetros, 9 canales de entrada). Pesos de la época 26, la de
+menor pérdida de validación (39,79) y la evaluada en la tesis. Guarda `modelo`
+(pesos) y las métricas de validación de esa época; la arquitectura se reconstruye
+con `clementina/modelo.py` y `results/temp_ext_clip_u-net_comb_v2.1/modelo.json`.
+
 ## Hiperparámetros de los modelos optimizados de las dos últimas etapas
 
-| | Ext Clip U-Net FACL | Ext Clip U-Net Comb V2.1 | Temp Ext Clip U-Net FACL |
-|---|---|---|---|
-| Ensayo de la etapa A (arquitectura) | 106 | 98 | 118 |
-| Niveles / filtros | 3 / 64, 128, 256 | 3 / 32, 64, 128 | 3 / 32, 64, 128 |
-| Tamaños de kernel | 5, 5, 3 | 3, 5, 3 | 5, 5, 5 |
-| Dropout por nivel | 0,03, 0,08, 0,26 | 0,01, 0,16, 0,24 | 0,08, 0,06, 0,20 |
-| Ensayo de la etapa B (entrenamiento) | 39 | 92 | 100 |
-| Tasa de aprendizaje inicial | 1,22·10⁻⁴ | 9,93·10⁻⁵ | 5,99·10⁻⁴ (0,000599407) |
-| Tamaño de lote | 8 | 8 | 8 |
-| Parámetros de la pérdida | α = 0,189 | MAX_PROB = 0,784, w+ = 17,53, rampa de 60 épocas | α = 0,229 (0,229207) |
-| Recorte de gradientes (max_norm) | | 56,1 | |
-| Épocas | 140 | hasta 150, *early stopping* (paciencia 15): 28 | 60 |
-| Criterio de validación | L_val = ½FAL + ½FCL | (WMSE + √HW·FAL + √HW·FCL)/3 | MAE normalizado |
-| Época evaluada | 140 | 13 | 47 |
+| | Ext Clip U-Net FACL | Ext Clip U-Net Comb V2.1 | Temp Ext Clip U-Net FACL | Temp Ext Clip U-Net Comb V2.1 |
+|---|---|---|---|---|
+| Ensayo de la etapa A (arquitectura) | 106 | 98 | 118 | 88 (k = 2) |
+| Niveles / filtros | 3 / 64, 128, 256 | 3 / 32, 64, 128 | 3 / 32, 64, 128 | 3 / 64, 128, 256 |
+| Tamaños de kernel | 5, 5, 3 | 3, 5, 3 | 5, 5, 5 | 3, 3, 3 |
+| Dropout por nivel | 0,03, 0,08, 0,26 | 0,01, 0,16, 0,24 | 0,08, 0,06, 0,20 | 0,11, 0,01, 0,26 |
+| Ensayo de la etapa B (entrenamiento) | 39 | 92 | 100 | 81 |
+| Tasa de aprendizaje inicial | 1,22·10⁻⁴ | 9,93·10⁻⁵ | 5,99·10⁻⁴ (0,000599407) | 7,87·10⁻⁵ |
+| Tamaño de lote | 8 | 8 | 8 | 32 |
+| Parámetros de la pérdida | α = 0,189 | MAX_PROB = 0,784, w+ = 17,53, rampa de 60 épocas | α = 0,229 (0,229207) | MAX_PROB = 0,504, w+ = 17,53, rampa de 60 épocas |
+| Recorte de gradientes (max_norm) | | 56,1 | | 64,3 |
+| Épocas | 140 | hasta 150, *early stopping* (paciencia 15): 28 | 60 | hasta 150, *early stopping* (paciencia 15): 41 |
+| Criterio de validación | L_val = ½FAL + ½FCL | (WMSE + √HW·FAL + √HW·FCL)/3 | MAE normalizado | (WMSE + √HW·FAL + √HW·FCL)/3 |
+| Época evaluada | 140 | 13 | 47 | 26 |
 
 El ensayo 100 de la búsqueda `etapa_B_oficial` terminó con pérdida de
 validación 0,005871 (época 47), 5.410.241 parámetros y 67.500 pasos de

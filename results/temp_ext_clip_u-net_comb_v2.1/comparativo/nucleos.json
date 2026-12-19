@@ -1,0 +1,141 @@
+{
+ "parametros": {
+  "union": 3,
+  "entorno": 8,
+  "min_columnas": 5
+ },
+ "pasos": 876,
+ "n_nuevos": 1273,
+ "n_intermedios": 543,
+ "n_antiguos": 2927,
+ "columnas_nuevos": 50.0,
+ "columnas_antiguos": 270.0,
+ "modelos": {
+  "pred_ext_ultima": {
+   "nuevos_detectados": 0.6582875098193244,
+   "intermedios_detectados": 0.8950276243093923,
+   "antiguos_detectados": 0.9631021523744449,
+   "est_sim_nuevos": 0.7183776202992505,
+   "est_sim_intermedios": 0.8284217710607386,
+   "est_sim_antiguos": 0.7941213615169391,
+   "cociente": 0.9046194386799995,
+   "cociente_por_tormenta": [
+    0.8735727408530857,
+    0.8589429132806795,
+    0.7207462870647555,
+    1.1112576159746796
+   ],
+   "apagadas_con_actividad": 0.1583066908998385,
+   "encendidas_detectadas": 0.47986554066155096,
+   "nombre": "Ext Clip U-Net FACL"
+  },
+  "pred_comb_clip": {
+   "nuevos_detectados": 0.6410054988216811,
+   "intermedios_detectados": 0.9116022099447514,
+   "antiguos_detectados": 0.9631021523744449,
+   "est_sim_nuevos": 0.6044636803536766,
+   "est_sim_intermedios": 0.8273419129849428,
+   "est_sim_antiguos": 0.9217141686716048,
+   "cociente": 0.6558038282354314,
+   "cociente_por_tormenta": [
+    0.6271873840382403,
+    0.6224499449683759,
+    0.4781222423419936,
+    0.8728790909407927
+   ],
+   "apagadas_con_actividad": 0.1984294569268345,
+   "encendidas_detectadas": 0.500309972860154,
+   "nombre": "Ext Clip U-Net Comb V2.1"
+  },
+  "pred_temp": {
+   "nuevos_detectados": 0.6323644933228594,
+   "intermedios_detectados": 0.9134438305709024,
+   "antiguos_detectados": 0.9675435599590024,
+   "est_sim_nuevos": 0.6435990551288362,
+   "est_sim_intermedios": 0.8078881061346223,
+   "est_sim_antiguos": 0.7839956507871484,
+   "cociente": 0.8209217161889214,
+   "cociente_por_tormenta": [
+    0.7009085033389236,
+    0.8943663958243654,
+    0.6708780255873482,
+    1.0527904165149302
+   ],
+   "apagadas_con_actividad": 0.13163830873796134,
+   "encendidas_detectadas": 0.4112765830428773,
+   "nombre": "Temp Ext Clip U-Net FACL"
+  },
+  "comb_t7t8": {
+   "nuevos_detectados": 0.6692851531814611,
+   "intermedios_detectados": 0.9208103130755064,
+   "antiguos_detectados": 0.9791595490263068,
+   "est_sim_nuevos": 0.8043324138486163,
+   "est_sim_intermedios": 1.0003903383087833,
+   "est_sim_antiguos": 1.0421571334869348,
+   "cociente": 0.7717957187103013,
+   "cociente_por_tormenta": [
+    0.8549498367704419,
+    0.6929940893100285,
+    0.4797721289227994,
+    0.9268680928574661
+   ],
+   "apagadas_con_actividad": 0.2432028007261302,
+   "encendidas_detectadas": 0.557012045315736,
+   "nombre": "Temp t7t8 Ext Clip U-Net Comb V2.1"
+  },
+  "comb_kvar": {
+   "nuevos_detectados": 0.7572663000785546,
+   "intermedios_detectados": 0.9410681399631676,
+   "antiguos_detectados": 0.9822343696617697,
+   "est_sim_nuevos": 1.0204856241505602,
+   "est_sim_intermedios": 1.1017240331530453,
+   "est_sim_antiguos": 1.0246339565370837,
+   "cociente": 0.9959514006342876,
+   "cociente_por_tormenta": [
+    0.992913070352985,
+    0.7869520857476985,
+    0.7778005598578848,
+    1.245009102067095
+   ],
+   "apagadas_con_actividad": 0.25367561066764116,
+   "encendidas_detectadas": 0.5804299208765573,
+   "nombre": "Temp Ext Clip U-Net Comb V2.1"
+  },
+  "ofi_t7t8": {
+   "nuevos_detectados": 0.6959937156323645,
+   "intermedios_detectados": 0.9318600368324125,
+   "antiguos_detectados": 0.9682268534335498,
+   "est_sim_nuevos": 0.6445649784679589,
+   "est_sim_intermedios": 0.807937190592613,
+   "est_sim_antiguos": 0.7839999986412955,
+   "cociente": 0.822149208654358,
+   "cociente_por_tormenta": [
+    0.8543834300837738,
+    0.8196805355331296,
+    0.5729093941749243,
+    1.003590174610232
+   ],
+   "apagadas_con_actividad": 0.12839580655124555,
+   "encendidas_detectadas": 0.43463705622218857,
+   "nombre": "Temp t7t8 Ext Clip U-Net FACL oficial"
+  },
+  "ofi_kvar": {
+   "nuevos_detectados": 0.6834249803613511,
+   "intermedios_detectados": 0.9263351749539595,
+   "antiguos_detectados": 0.9692517936453707,
+   "est_sim_nuevos": 0.6842359453510295,
+   "est_sim_intermedios": 0.8405713430910119,
+   "est_sim_antiguos": 0.740913511330406,
+   "cociente": 0.923503128080895,
+   "cociente_por_tormenta": [
+    0.828861658913451,
+    1.0452785357549876,
+    0.8063786927777047,
+    1.0929757570268266
+   ],
+   "apagadas_con_actividad": 0.14340891243009626,
+   "encendidas_detectadas": 0.4247776231740302,
+   "nombre": "Temp k8 Ext Clip U-Net FACL oficial"
+  }
+ }
+}

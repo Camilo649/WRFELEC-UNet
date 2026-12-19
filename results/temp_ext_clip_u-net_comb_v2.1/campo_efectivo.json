@@ -1,0 +1,19 @@
+{
+ "modelo": "Temp Ext Clip U-Net Comb V2.1",
+ "n_muestras": 100,
+ "n_mapas": 2000,
+ "kernels": [
+  3,
+  3,
+  3
+ ],
+ "campo_teorico": 116,
+ "r50": 10,
+ "r90": 24,
+ "r50_km": 20.0,
+ "r90_km": 48.0,
+ "r90_media_individual": 23.77,
+ "r90_desvio_individual": 1.6456305782282974,
+ "r50_media_individual": 10.0145,
+ "influencia_fuera_ventana": 4.385380947269368e-18
+}

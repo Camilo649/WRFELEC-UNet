@@ -1,0 +1,44 @@
+{
+ "experimento": "comb_kvar",
+ "nombre": "Temp Ext Clip U-Net Comb V2.1",
+ "trial": 81,
+ "ckpt": "best.pt",
+ "epoca": 26,
+ "epocas": 41,
+ "val": 39.789080342751,
+ "val_recalculada": 39.78898096919267,
+ "k": 2,
+ "n_canales": 9,
+ "canales": [
+  "MDBZ_t",
+  "HIELO_t",
+  "CTT_t",
+  "MDBZ_d1",
+  "HIELO_d1",
+  "CTT_d1",
+  "MDBZ_d2",
+  "HIELO_d2",
+  "CTT_d2"
+ ],
+ "n_parametros": 7786369,
+ "arq": {
+  "n_niveles": 3,
+  "n_filtros_base": 64,
+  "kernel_sizes": [
+   3,
+   3,
+   3
+  ],
+  "dropout_ps": [
+   0.11,
+   0.01,
+   0.26
+  ]
+ },
+ "params": {
+  "lr": 7.870898292452216e-05,
+  "batch_size": 32,
+  "max_prob": 0.5036079552340338,
+  "max_norm": 64.25711200285133
+ }
+}

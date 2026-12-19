@@ -1,0 +1,5 @@
+modelo,n_muestras,n_mapas,kernels,campo_teorico,r50,r90,r50_km,r90_km,r90_media_individual,r90_desvio_individual,r50_media_individual,influencia_fuera_ventana
+Temp t7t8 Ext Clip U-Net Comb V2.1,100,2000,"[3, 7, 9]",304,10,41,20.0,82.0,37.0135,21.96477447528201,10.373,0.004069875534099094
+Temp Ext Clip U-Net Comb V2.1,100,2000,"[3, 3, 3]",116,10,24,20.0,48.0,23.77,1.6456305782282974,10.0145,4.385380947269368e-18
+Temp t7t8 Ext Clip U-Net FACL oficial,100,2000,"[7, 3, 3]",132,8,29,16.0,58.0,28.0855,3.04354887425847,8.831,4.829470157119431e-18
+Temp k8 Ext Clip U-Net FACL oficial,100,2000,"[3, 5, 5]",196,9,29,18.0,58.0,25.147,10.502161253761056,10.5185,1.609823385706477e-18

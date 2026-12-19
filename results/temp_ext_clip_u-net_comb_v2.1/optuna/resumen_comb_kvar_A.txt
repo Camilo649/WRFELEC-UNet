@@ -1,0 +1,18 @@
+Estudio etapa_A_Temp_k8_Ext_Clip_U-Net_Comb_V2.1 | 134 ensayos registrados: {'COMPLETE': 116, 'PRUNED': 18, 'FAIL': 0, 'RUNNING': 0, 'WAITING': 0}
+  podados: 0 por OOM, 8 por pérdida NaN, 0 por val NaN, 10 por MedianPruner
+CSV: resumen_etapa_A_t16_comb_kvar.csv
+
+Cómputo en los ensayos completados: 197.5 h (102.2 min en promedio por ensayo)
+Reloj: del 2026-11-23 19:06 al 2026-11-25 00:27 (29.4 h)
+
+Mejor ensayo: #88 | val = 39.936 en la época 15 (de 21 entrenadas) | 7,786,369 parámetros | 4.4 min por época
+  params: {"n_niveles": 3, "n_filtros_base": 64, "kernel_0": 3, "kernel_1": 3, "kernel_2": 3, "dropout_0": 0.10770084008103374, "dropout_1": 0.0069516409386078904, "dropout_2": 0.2613226220356084, "k": 2}
+
+Top 5:
+  # 88 39.936 (ép 15) | CSI máx 0.6743 | FSS máx 0.8528 | {'n_niveles': 3, 'n_filtros_base': 64, 'kernel_0': 3, 'kernel_1': 3, 'kernel_2': 3, 'dropout_0': 0.10770084008103374, 'dropout_1': 0.0069516409386078904, 'dropout_2': 0.2613226220356084, 'k': 2}
+  #133 40.241 (ép 12) | CSI máx 0.6779 | FSS máx 0.8467 | {'n_niveles': 3, 'n_filtros_base': 64, 'kernel_0': 5, 'kernel_1': 3, 'kernel_2': 3, 'dropout_0': 0.020155595611825422, 'dropout_1': 0.02319645961474065, 'dropout_2': 0.2909340131545012, 'k': 1}
+  # 93 40.259 (ép 23) | CSI máx 0.6698 | FSS máx 0.8488 | {'n_niveles': 3, 'n_filtros_base': 64, 'kernel_0': 3, 'kernel_1': 3, 'kernel_2': 7, 'dropout_0': 0.017580862515889514, 'dropout_1': 0.04742612012064462, 'dropout_2': 0.2861577069924119, 'k': 1}
+  # 99 40.3 (ép 18) | CSI máx 0.6739 | FSS máx 0.8572 | {'n_niveles': 3, 'n_filtros_base': 64, 'kernel_0': 3, 'kernel_1': 3, 'kernel_2': 3, 'dropout_0': 0.10770084008103374, 'dropout_1': 0.0069516409386078904, 'dropout_2': 0.2613226220356084, 'k': 2}
+  # 76 40.432 (ép 12) | CSI máx 0.6744 | FSS máx 0.8516 | {'n_niveles': 3, 'n_filtros_base': 64, 'kernel_0': 3, 'kernel_1': 3, 'kernel_2': 3, 'dropout_0': 0.04710636986971235, 'dropout_1': 0.0473769182804407, 'dropout_2': 0.29942892100921215, 'k': 1}
+
+Importancia (fANOVA, seed 42; frágil con pocos ensayos): {'dropout_1': 0.418, 'dropout_0': 0.221, 'n_filtros_base': 0.1592, 'kernel_1': 0.0599, 'kernel_2': 0.0539, 'dropout_2': 0.0451, 'kernel_0': 0.0325, 'k': 0.0104, 'n_niveles': 0.0}

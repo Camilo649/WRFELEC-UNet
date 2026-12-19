@@ -1,0 +1,18 @@
+Estudio etapa_A_Temp_t7t8_Ext_Clip_U-Net_FACL_oficial | 134 ensayos registrados: {'COMPLETE': 64, 'PRUNED': 70, 'FAIL': 0, 'RUNNING': 0, 'WAITING': 0}
+  podados: 0 por OOM, 15 por pérdida NaN, 0 por val NaN, 55 por MedianPruner
+CSV: resumen_etapa_A_t16_ofi_t7t8.csv
+
+Cómputo en los ensayos completados: 107.9 h (101.2 min en promedio por ensayo)
+Reloj: del 2026-11-23 20:01 al 2026-11-24 18:46 (22.8 h)
+
+Mejor ensayo: #118 | val = 0.006047 en la época 49 | 545,121 parámetros | 1.1 h
+  params: {"n_filtros_base": 16, "dropout_nivel_0": 0.030333169358780415, "dropout_nivel_1": 0.04170889482270497, "dropout_nivel_2": 0.27968301499198817, "kernel_nivel_0": 7, "kernel_nivel_1": 3, "kernel_nivel_2": 3}
+
+Top 5:
+  #118 0.006047 (ép 49) | CSI máx nan | FSS máx nan | {'n_filtros_base': 16, 'dropout_nivel_0': 0.030333169358780415, 'dropout_nivel_1': 0.04170889482270497, 'dropout_nivel_2': 0.27968301499198817, 'kernel_nivel_0': 7, 'kernel_nivel_1': 3, 'kernel_nivel_2': 3}
+  #100 0.0060528 (ép 50) | CSI máx nan | FSS máx nan | {'n_filtros_base': 16, 'dropout_nivel_0': 0.001564371648177871, 'dropout_nivel_1': 0.058242525218474034, 'dropout_nivel_2': 0.22273917134946644, 'kernel_nivel_0': 7, 'kernel_nivel_1': 3, 'kernel_nivel_2': 3}
+  # 61 0.0060618 (ép 50) | CSI máx nan | FSS máx nan | {'n_filtros_base': 16, 'dropout_nivel_0': 0.04990702652142756, 'dropout_nivel_1': 0.021005234969560655, 'dropout_nivel_2': 0.27000473904529687, 'kernel_nivel_0': 7, 'kernel_nivel_1': 3, 'kernel_nivel_2': 9}
+  #132 0.0060708 (ép 50) | CSI máx nan | FSS máx nan | {'n_filtros_base': 16, 'dropout_nivel_0': 0.05862282671253229, 'dropout_nivel_1': 1.0873900137042813e-05, 'dropout_nivel_2': 0.26596240916419805, 'kernel_nivel_0': 7, 'kernel_nivel_1': 3, 'kernel_nivel_2': 3}
+  # 72 0.0060817 (ép 50) | CSI máx nan | FSS máx nan | {'n_filtros_base': 16, 'dropout_nivel_0': 0.03456286560491253, 'dropout_nivel_1': 0.020564612531616296, 'dropout_nivel_2': 0.28631751086045376, 'kernel_nivel_0': 7, 'kernel_nivel_1': 3, 'kernel_nivel_2': 9}
+
+Importancia (fANOVA, seed 42; frágil con pocos ensayos): {'kernel_nivel_2': 0.3506, 'dropout_nivel_1': 0.2689, 'dropout_nivel_0': 0.1314, 'kernel_nivel_1': 0.1107, 'dropout_nivel_2': 0.0718, 'kernel_nivel_0': 0.0582, 'n_filtros_base': 0.0084}

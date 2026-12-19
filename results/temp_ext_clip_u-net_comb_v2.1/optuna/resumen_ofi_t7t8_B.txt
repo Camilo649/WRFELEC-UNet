@@ -1,0 +1,18 @@
+Estudio etapa_B_Temp_t7t8_Ext_Clip_U-Net_FACL_oficial | 108 ensayos registrados: {'COMPLETE': 108, 'PRUNED': 0, 'FAIL': 0, 'RUNNING': 0, 'WAITING': 0}
+  podados: 0 por OOM, 0 por pérdida NaN, 0 por val NaN, 0 por MedianPruner
+CSV: resumen_etapa_B_t16_ofi_t7t8.csv
+
+Cómputo en los ensayos completados: 306.8 h (170.4 min en promedio por ensayo)
+Reloj: del 2026-11-24 18:47 al 2026-11-25 16:02 (21.2 h)
+
+Mejor ensayo: #68 | val = 0.0058666 en la época 177 (de 180 entrenadas) | 545,121 parámetros | 1.3 min por época
+  params: {"lr": 0.0006932902520021164, "alpha": 0.11190730392520301, "epocas": 180, "batch_size": 16}
+
+Top 5:
+  # 68 0.0058666 (ép 177) | CSI máx 0.6831 | FSS máx 0.8423 | {'lr': 0.0006932902520021164, 'alpha': 0.11190730392520301, 'epocas': 180, 'batch_size': 16}
+  # 71 0.0058938 (ép 179) | CSI máx 0.6829 | FSS máx 0.8471 | {'lr': 0.0006834418437089926, 'alpha': 0.0910460426795096, 'epocas': 180, 'batch_size': 8}
+  # 72 0.0058996 (ép 180) | CSI máx 0.6842 | FSS máx 0.8453 | {'lr': 0.0009488513351448869, 'alpha': 0.05888474853062938, 'epocas': 180, 'batch_size': 8}
+  # 28 0.0058996 (ép 123) | CSI máx 0.6782 | FSS máx 0.8466 | {'lr': 0.0003832756577387896, 'alpha': 0.2014650242105427, 'epocas': 140, 'batch_size': 8}
+  # 81 0.0059028 (ép 112) | CSI máx 0.6759 | FSS máx 0.8402 | {'lr': 0.0006197202655848323, 'alpha': 0.21109863098059023, 'epocas': 140, 'batch_size': 8}
+
+Importancia (fANOVA, seed 42; frágil con pocos ensayos): {'epocas': 0.4002, 'lr': 0.3343, 'alpha': 0.1793, 'batch_size': 0.0861}
