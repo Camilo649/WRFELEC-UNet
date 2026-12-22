@@ -141,9 +141,9 @@ def _entrada(ax, x, y, texto, lado):
 
 def fig_neurona_artificial():
     """Figura 3.1 de la monografía: neurona artificial."""
-    fig = plt.figure(figsize=(7.48 * 0.272, 4.65 * 0.272))
+    fig = plt.figure(figsize=(10.0 * 0.272, 4.65 * 0.272))
     a = fig.add_axes([0, 0, 1, 1])
-    a.set_xlim(-0.28, 7.2)
+    a.set_xlim(-2.4, 7.6)
     a.set_ylim(-1.95, 2.7)
     a.set_aspect("equal")
     a.axis("off")
@@ -156,6 +156,10 @@ def fig_neurona_artificial():
         dy = 0.22 if y >= 1.0 else -0.24
         a.text(1.3, y_lin + dy, rf"$w_{i}$", ha="center",
                va="center", color=BLUE)
+        # qué representa cada entrada (ejemplo de la vivienda)
+        a.text(-0.42, y, ["superficie", "antigüedad",
+                          "distancia\nal centro"][i - 1],
+               ha="right", va="center", color=MUTED)
     # sesgo
     _entrada(a, 3.35, -0.9, r"$b$", 0.5)
     flecha(a, (3.35, -0.65), (3.35, 0.72))
@@ -172,6 +176,7 @@ def fig_neurona_artificial():
     flecha(a, (5.85, 1.0), (6.75, 1.0))
     a.text(7.05, 1.0, r"$\hat{y}$", ha="center", va="center",
            fontsize=9)
+    a.text(7.05, 1.45, "precio", ha="center", va="bottom", color=MUTED)
     a.text(3.35, 2.35, "suma\nponderada", ha="center",
            va="center", color=MUTED)
     a.text(5.3, 2.35, "función de\nactivación", ha="center",
@@ -187,9 +192,9 @@ def fig_red_totalmente_conectada():
     conexiones entre las dos capas ocultas se desvanecen hacia los
     puntos suspensivos, que indican que puede haber más capas."""
     from matplotlib.collections import LineCollection
-    fig = plt.figure(figsize=(7.2 * 0.333, 5.2 * 0.333))
+    fig = plt.figure(figsize=(8.9 * 0.333, 5.2 * 0.333))
     b = fig.add_axes([0, 0, 1, 1])
-    b.set_xlim(-0.6, 6.6)
+    b.set_xlim(-2.3, 6.6)
     b.set_ylim(-3.0, 2.2)
     b.set_aspect("equal")
     b.axis("off")
@@ -226,6 +231,10 @@ def fig_red_totalmente_conectada():
         if L == 0:
             for k, (x, y) in enumerate(pts, start=1):
                 _entrada(b, x, y, rf"$x_{k}$", 0.5)
+                b.text(x - 0.42, y, ["superficie", "antigüedad",
+                                     "distancia\nal centro",
+                                     "ambientes"][k - 1],
+                       ha="right", va="center", color=MUTED)
             continue
         for (x, y) in pts:
             b.add_patch(Circle((x, y), 0.25, fc=cols[L], ec=INK,
@@ -238,6 +247,8 @@ def fig_red_totalmente_conectada():
         b.text(x, -2.55, t, ha="center", va="baseline", color=MUTED)
     b.text(5.9, -2.9, "salida", ha="center", va="baseline",
            color=MUTED)
+    b.text(5.9, pos[3][0][1] + 0.5, "precio", ha="center",
+           va="bottom", color=MUTED)
     guardar_ajustada(fig, "redes_red_totalmente_conectada.pdf")
 
 
