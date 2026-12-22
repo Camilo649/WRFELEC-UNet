@@ -7,7 +7,9 @@ Uso (desde la carpeta de la monografía):
     python3 figuras/generar_figuras_redes.py
 
 Genera, en img/:
-    redes_neurona_mlp.pdf          (neurona artificial y red MLP)
+    redes_neurona_artificial.pdf   (neurona artificial)
+    redes_red_totalmente_conectada.pdf
+                                   (red totalmente conectada)
     redes_descenso_gradiente.pdf   (descenso por el gradiente)
     redes_cnn_operaciones.pdf      (convolución, relleno, paso y
                                     max pooling con ejemplos numéricos)
@@ -70,21 +72,23 @@ def flecha(ax, p, q, color=INK, lw=0.7, ms=6, **kw):
 # ================================================================
 # 1) Neurona artificial y red multicapa
 # ================================================================
-def fig_neurona_mlp():
-    fig, (a, b) = plt.subplots(
-        1, 2, figsize=(6.3, 2.55),
-        gridspec_kw={"width_ratios": [1.0, 1.05], "wspace": 0.05})
+def _entrada(ax, x, y, texto, lado):
+    """Entrada de la red: cuadrado gris con su rótulo."""
+    ax.add_patch(Rectangle((x - lado / 2, y - lado / 2), lado, lado,
+                           fc=LGRAY, ec=INK, lw=0.6, zorder=3))
+    ax.text(x, y, texto, ha="center", va="center", zorder=4)
 
-    # ---- (a) neurona -------------------------------------------
-    a.set_xlim(-0.9, 7.6)
-    a.set_ylim(-2.1, 3.1)
+
+def fig_neurona_artificial():
+    """Figura 3.1 de la monografía: neurona artificial."""
+    fig = plt.figure(figsize=(7.48 * 0.272, 4.65 * 0.272))
+    a = fig.add_axes([0, 0, 1, 1])
+    a.set_xlim(-0.28, 7.2)
+    a.set_ylim(-1.95, 2.7)
     a.set_aspect("equal")
-    a.set_anchor("N")
     a.axis("off")
-    ys = [2.0, 1.0, 0.0]
-    for i, y in enumerate(ys, start=1):
-        a.add_patch(Circle((0, y), 0.28, fc=LGRAY, ec=INK, lw=0.6))
-        a.text(0, y, rf"$x_{i}$", ha="center", va="center")
+    for i, y in enumerate([2.0, 1.0, 0.0], start=1):
+        _entrada(a, 0, y, rf"$x_{i}$", 0.5)
         y_fin = 1.0 + (y - 1.0) * 0.25
         flecha(a, (0.30, y), (3.05, y_fin))
         # etiqueta del peso, sobre (o bajo) la flecha
@@ -93,9 +97,8 @@ def fig_neurona_mlp():
         a.text(1.3, y_lin + dy, rf"$w_{i}$", ha="center",
                va="center", color=BLUE)
     # sesgo
-    a.add_patch(Circle((3.35, -0.9), 0.28, fc=LGRAY, ec=INK, lw=0.6))
-    a.text(3.35, -0.9, r"$b$", ha="center", va="center")
-    flecha(a, (3.35, -0.6), (3.35, 0.72))
+    _entrada(a, 3.35, -0.9, r"$b$", 0.5)
+    flecha(a, (3.35, -0.65), (3.35, 0.72))
     # suma
     a.add_patch(Circle((3.35, 1.0), 0.68, fc=LBLUE, ec=INK, lw=0.7))
     a.text(3.35, 1.0, r"$\Sigma$", ha="center", va="center",
@@ -107,7 +110,8 @@ def fig_neurona_mlp():
                           ec=INK, lw=0.7))
     a.text(5.3, 1.0, r"$f$", ha="center", va="center", fontsize=11)
     flecha(a, (5.85, 1.0), (6.75, 1.0))
-    a.text(7.05, 1.0, r"$\hat{y}$", ha="center", va="center", fontsize=9)
+    a.text(7.05, 1.0, r"$\hat{y}$", ha="center", va="center",
+           fontsize=9)
     a.text(3.35, 2.35, "suma\nponderada", ha="center",
            va="center", color=MUTED)
     a.text(5.3, 2.35, "función de\nactivación", ha="center",
@@ -115,15 +119,19 @@ def fig_neurona_mlp():
     a.text(3.4, -1.75,
            r"$\hat{y}=f\,(w_1x_1+w_2x_2+w_3x_3+b)$",
            ha="center", va="center", fontsize=8)
+    guardar(fig, "redes_neurona_artificial.pdf")
 
-    a.text(0.0, 1.0, "(a)", transform=a.transAxes, fontsize=8,
-           fontweight="bold", va="top", ha="left")
 
-    # ---- (b) red multicapa -------------------------------------
-    b.set_xlim(-0.8, 6.4)
-    b.set_ylim(-2.7, 3.1)
+def fig_red_totalmente_conectada():
+    """Figura 3.3 de la monografía: red totalmente conectada. Las
+    conexiones entre las dos capas ocultas se desvanecen hacia los
+    puntos suspensivos, que indican que puede haber más capas."""
+    from matplotlib.collections import LineCollection
+    fig = plt.figure(figsize=(7.2 * 0.333, 5.2 * 0.333))
+    b = fig.add_axes([0, 0, 1, 1])
+    b.set_xlim(-0.6, 6.6)
+    b.set_ylim(-3.0, 2.2)
     b.set_aspect("equal")
-    b.set_anchor("N")
     b.axis("off")
     capas = [4, 5, 5, 1]
     xs = [0.0, 2.0, 4.0, 5.9]
@@ -132,28 +140,42 @@ def fig_neurona_mlp():
     for n, x in zip(capas, xs):
         top = (n - 1) * sep / 2
         pos.append([(x, top - k * sep) for k in range(n)])
+    gris = np.array(mpl.colors.to_rgb(MUTED))
     for L in range(len(capas) - 1):
         for p in pos[L]:
             for q in pos[L + 1]:
-                b.plot([p[0], q[0]], [p[1], q[1]], color=MUTED,
-                       lw=0.3, zorder=1)
+                if L != 1:
+                    b.plot([p[0], q[0]], [p[1], q[1]], color=MUTED,
+                           lw=0.3, zorder=1)
+                    continue
+                t = np.linspace(0, 1, 25)
+                xx = p[0] + (q[0] - p[0]) * t
+                yy = p[1] + (q[1] - p[1]) * t
+                seg = np.stack([np.column_stack([xx[:-1], yy[:-1]]),
+                                np.column_stack([xx[1:], yy[1:]])], 1)
+                tm = (t[:-1] + t[1:]) / 2
+                alfa = np.clip((np.abs(tm - 0.5) - 0.16) / 0.3, 0, 1) ** 1.5
+                col = np.column_stack([np.tile(gris, (len(tm), 1)),
+                                       alfa])
+                b.add_collection(LineCollection(
+                    seg, colors=col, linewidths=0.3, zorder=1))
+    b.text(3.0, 0.0, "...", ha="center", va="center", fontsize=12,
+           zorder=4)
     cols = [LGRAY, LBLUE, LBLUE, LORANGE]
     for L, pts in enumerate(pos):
+        if L == 0:
+            for k, (x, y) in enumerate(pts, start=1):
+                _entrada(b, x, y, rf"$x_{k}$", 0.5)
+            continue
         for (x, y) in pts:
             b.add_patch(Circle((x, y), 0.25, fc=cols[L], ec=INK,
                                lw=0.6, zorder=3))
-    for k, (x, y) in enumerate(pos[0], start=1):
-        b.text(x, y, rf"$x_{k}$", ha="center", va="center",
-               zorder=4, fontsize=7)
     b.text(pos[3][0][0], pos[3][0][1], r"$\hat{y}$", ha="center",
            va="center", zorder=4, fontsize=8)
     for x, t in zip([0.0, 3.0, 5.9],
-                    ["capa de\nentrada", "capas ocultas",
-                     "capa de\nsalida"]):
+                    ["entradas", "capas ocultas", "capa de\nsalida"]):
         b.text(x, -2.25, t, ha="center", va="top", color=MUTED)
-    b.text(0.0, 1.0, "(b)", transform=b.transAxes, fontsize=8,
-           fontweight="bold", va="top", ha="left")
-    guardar(fig, "redes_neurona_mlp.pdf")
+    guardar(fig, "redes_red_totalmente_conectada.pdf")
 
 
 def fig_neurona():
@@ -839,7 +861,8 @@ def fig_hiperparametros():
 
 
 if __name__ == "__main__":
-    fig_neurona_mlp()
+    fig_neurona_artificial()
+    fig_red_totalmente_conectada()
     fig_neurona()
     fig_mlp()
     fig_activaciones()
