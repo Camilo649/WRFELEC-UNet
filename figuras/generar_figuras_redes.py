@@ -63,6 +63,66 @@ def guardar(fig, nombre):
     print("OK", ruta)
 
 
+def _margenes_pdf(ruta, dpi=300):
+    """Márgenes blancos (izq., der., arriba, abajo, en puntos) de un
+    PDF de una página, medidos sobre la tinta rasterizada con
+    pdftoppm (poppler)."""
+    import subprocess
+    import tempfile
+    from PIL import Image
+    with tempfile.TemporaryDirectory() as tmp:
+        base = os.path.join(tmp, "p")
+        subprocess.run(["pdftoppm", "-r", str(dpi), "-png", ruta, base],
+                       check=True)
+        png = [f for f in os.listdir(tmp) if f.endswith(".png")][0]
+        img = np.asarray(Image.open(os.path.join(tmp, png))
+                         .convert("L"))
+    ys, xs = np.where(img < 250)
+    k = 72.0 / dpi
+    alto, ancho = img.shape
+    return np.array([xs.min() * k, (ancho - 1 - xs.max()) * k,
+                     ys.min() * k, (alto - 1 - ys.max()) * k])
+
+
+def guardar_ajustada(fig, nombre, margen_pt=3.0, dpi=300):
+    """Como guardar(), pero recorta sobre la tinta real: deja el mismo
+    margen (margen_pt, en puntos) en los cuatro lados, en lugar del
+    aire que deja el recorte automático de matplotlib alrededor de
+    los textos. Primero mide la tinta sobre el dibujo de matplotlib y
+    después corrige con lo que mide pdftoppm sobre el PDF guardado
+    (si no está instalado, se queda con la primera medición)."""
+    import shutil
+    from matplotlib.transforms import Bbox
+    fig.set_dpi(dpi)
+    fig.canvas.draw()
+    img = np.asarray(fig.canvas.buffer_rgba())[..., :3].min(axis=2)
+    ys, xs = np.where(img < 250)
+    alto = img.shape[0]
+    m = margen_pt / 72.0
+    x0, x1 = xs.min() / dpi - m, (xs.max() + 1) / dpi + m
+    y0, y1 = (alto - ys.max() - 1) / dpi - m, (alto - ys.min()) / dpi + m
+    ruta = os.path.join(OUT, nombre)
+    for _ in range(3):
+        fig.savefig(ruta, bbox_inches=Bbox([[x0, y0], [x1, y1]]),
+                    pad_inches=0)
+        if not shutil.which("pdftoppm"):
+            break
+        izq, der, arr, abj = _margenes_pdf(ruta)
+        if max(abs(izq - margen_pt), abs(der - margen_pt),
+               abs(arr - margen_pt), abs(abj - margen_pt)) < 0.3:
+            break
+        # un margen demasiado grande: acercar ese borde a la tinta
+        x0 += (izq - margen_pt) / 72.0
+        x1 -= (der - margen_pt) / 72.0
+        y1 -= (arr - margen_pt) / 72.0
+        y0 += (abj - margen_pt) / 72.0
+    fig.savefig(ruta.replace(".pdf", ".png"),
+                bbox_inches=Bbox([[x0, y0], [x1, y1]]), pad_inches=0,
+                dpi=200)
+    plt.close(fig)
+    print("OK", ruta)
+
+
 def flecha(ax, p, q, color=INK, lw=0.7, ms=6, **kw):
     ax.add_patch(FancyArrowPatch(
         p, q, arrowstyle="-|>", mutation_scale=ms, lw=lw,
@@ -119,7 +179,7 @@ def fig_neurona_artificial():
     a.text(3.4, -1.75,
            r"$\hat{y}=f\,(w_1x_1+w_2x_2+w_3x_3+b)$",
            ha="center", va="center", fontsize=8)
-    guardar(fig, "redes_neurona_artificial.pdf")
+    guardar_ajustada(fig, "redes_neurona_artificial.pdf")
 
 
 def fig_red_totalmente_conectada():
@@ -172,10 +232,13 @@ def fig_red_totalmente_conectada():
                                lw=0.6, zorder=3))
     b.text(pos[3][0][0], pos[3][0][1], r"$\hat{y}$", ha="center",
            va="center", zorder=4, fontsize=8)
+    # rótulos de las capas, todos sobre la misma línea de base
     for x, t in zip([0.0, 3.0, 5.9],
-                    ["entradas", "capas ocultas", "capa de\nsalida"]):
-        b.text(x, -2.25, t, ha="center", va="top", color=MUTED)
-    guardar(fig, "redes_red_totalmente_conectada.pdf")
+                    ["entradas", "capas ocultas", "capa de"]):
+        b.text(x, -2.55, t, ha="center", va="baseline", color=MUTED)
+    b.text(5.9, -2.9, "salida", ha="center", va="baseline",
+           color=MUTED)
+    guardar_ajustada(fig, "redes_red_totalmente_conectada.pdf")
 
 
 def fig_neurona():
